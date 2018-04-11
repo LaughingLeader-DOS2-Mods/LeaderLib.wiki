@@ -3,3 +3,4 @@ To get started, check out the [Creating an Updater Script](https://github.com/La
 
 # Coming Soon
 * ModApi documentation.
+* ModApi example scripts.
