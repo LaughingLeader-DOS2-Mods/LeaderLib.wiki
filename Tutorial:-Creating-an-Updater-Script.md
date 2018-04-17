@@ -47,7 +47,7 @@ NOT DB_Mods_Registered("TestMod_GithubExample", "CodeBuddy", _Version)
 THEN
 DB_NOOP(1);
 ```
-_If you intend to use this code, remember to replace the "TestMod_GithubExample_" prefix and mod name / author with values relevant to your mod._
+_If you intend to use this code, remember to replace the `"TestMod_GithubExample_"` prefix and mod name / author with values relevant to your mod._
 
 Next, we'll put these procedures into action:
 
