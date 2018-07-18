@@ -9,6 +9,7 @@
 * [Sample Scripts](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/tree/master/Samples)
 
 ### Documentation:
+* [Behavior Script Helpers](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Behavior-Script-Helpers)
 * [LeaderLog](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/LeaderLog)
 * [ReCon Commands](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/ReCon-Commands)
 
