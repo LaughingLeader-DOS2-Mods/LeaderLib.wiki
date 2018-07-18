@@ -6,7 +6,6 @@
 * [Dependency-Free](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Dependency-Free)
   * [Creating an Updater Script](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Tutorial:-Creating-an-Updater-Script)
   * [Creating a LeaderLib Integration Script](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Tutorial:-Creating-a-LeaderLib-Integration-Script)
-* [Sample Scripts](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/tree/master/Samples)
 
 ### Documentation:
 * [Behavior Script Helpers](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Behavior-Script-Helpers)
@@ -14,4 +13,5 @@
 * [ReCon Commands](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/ReCon-Commands)
 
 ### Resources:
+* [Sample Scripts](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/tree/master/Samples)
 * [LeaderLib Doc (Google Sheets)](https://docs.google.com/spreadsheets/d/1anYlpSczpB0VnAkv_wsU7OvqepzimIrj574teOrZ8K0/edit?usp=sharing)
