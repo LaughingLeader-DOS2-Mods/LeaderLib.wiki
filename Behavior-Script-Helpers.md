@@ -44,3 +44,7 @@ THEN
 	CharacterApplyStatus(_Character, FORTIFIED, 1)
 ENDIF
 ```
+
+# Event Documentation
+
+A spreadsheet of events that call procedures (a.k.a. "Command Events") can be found here: [LeaderLib: Command Events](https://docs.google.com/spreadsheets/d/1anYlpSczpB0VnAkv_wsU7OvqepzimIrj574teOrZ8K0/view#gid=485341853).
