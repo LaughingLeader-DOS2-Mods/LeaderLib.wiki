@@ -1,3 +1,4 @@
+# Contents
   - [LeaderLog_Log](#leaderlog_log)
     - [Log Types](#log-types)
     - [Object-Specific Logging](#object-specific-logging)
@@ -11,8 +12,7 @@
       - [Combine](#combine)
   - [Real to String](#real-to-string)
     - [Real Example](#real-example)
-
-# Logging Made Easy
+***
 LeaderLib contains a collection of log functions that make the process of logging relatively simple.
 
 ## LeaderLog_Log
