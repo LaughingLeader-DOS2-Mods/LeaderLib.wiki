@@ -97,3 +97,5 @@ MyMod_Skills_InitSettings();
 Now when our mod updates from "1.0.0.0" to "1.1.0.0", `DB_MyMod_Skills_SkillToStatus` is cleared with SysClear, and re-initialized via `MyMod_Skills_InitSettings`.
 
 Note that since `DB_MyMod_Skills_SkillToStatus` is only for settings (meaning, it's a static database, set once by our mod), clearing it with SysClear is a viable way to make sure the database remains consistent, without us having to check if each individual new entry is missing.
+
+Databases added to dynamically, by other mods, or by our mod as the game happens, would need a little bit more finesse to update, rather than calling `SysClear`, lest you lose important data, or break existing events.
