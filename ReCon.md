@@ -11,8 +11,8 @@ All commands are entered by first entering the osiris command, `oe`.
 Plays an animation on either the currently controlled character, or a specific character.
 
 ```
-oe leaderlib_anim idle1
-oe CHARACTERGUID_S_GLO_CharacterCreationDummy_001_da072fe7-fdd5-42ae-9139-8bd4b9fca406 leaderlib_anim idle1
+oe leaderlib_anim use_inspect
+oe CHARACTERGUID_S_GLO_CharacterCreationDummy_001_da072fe7-fdd5-42ae-9139-8bd4b9fca406 leaderlib_anim use_inspect
 ```
 
 ## leaderlib_animloop
