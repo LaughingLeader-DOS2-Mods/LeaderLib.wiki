@@ -1,2 +1,13 @@
-# Adding LeaderLib Support
-To get started, check out the [Creating an Updater Script](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Tutorial:-Creating-an-Updater-Script) page for a tutorial on registering a mod with LeaderLib.
+Welcome to the LeaderLib wiki! Check the sidebar for tutorials and documentation.
+
+### To Do
+
+* Treasure System Tutorial
+* Treasure System Documentation
+* Trader System Tutorial
+* Trader System Documentation
+* Item Growth Documentation
+* Behavior Script Helpers Documentation
+* Follower System Documentation
+
+...And more!
