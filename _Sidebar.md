@@ -11,3 +11,6 @@
 ### Documentation:
 * [LeaderLog](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/LeaderLog)
 * [ReCon Commands](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/ReCon-Commands)
+
+### Resources:
+* [LeaderLib Doc (Google Sheets)](https://docs.google.com/spreadsheets/d/1anYlpSczpB0VnAkv_wsU7OvqepzimIrj574teOrZ8K0/edit?usp=sharing)
