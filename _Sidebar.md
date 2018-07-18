@@ -10,4 +10,4 @@
 
 ### Documentation:
 * [LeaderLog](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/LeaderLog)
-* [ReCon Commands](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/ReCon)
+* [ReCon Commands](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/ReCon-Commands)
