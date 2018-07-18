@@ -1,4 +1,6 @@
-Welcome to the LeaderLib wiki! Check the sidebar for tutorials and documentation.
+Welcome to the LeaderLib wiki!
+
+Check the sidebar for tutorials and documentation.
 
 ### To Do
 
