@@ -1,5 +1,6 @@
 # Contents
   - [LeaderLog_Log](#leaderlog_log)
+	- [Log Example](#log-example)
     - [Log Types](#log-types)
     - [Object-Specific Logging](#object-specific-logging)
       - [LeaderLog_SetTarget](#leaderlog_settarget)
@@ -17,20 +18,48 @@ LeaderLib contains a collection of log functions that make the process of loggin
 
 ## LeaderLog_Log
 
-The log command supports up to **12 strings**, via a procedure:
+The log command supports up to **12 strings**:
+
+<details><summary>Procedures:</summary>
 
 ```
 LeaderLog_Log((STRING)_Type, (STRING)_Str1)
 LeaderLog_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2)
 LeaderLog_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3)
+LeaderLog_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3, (STRING)_Str4)
+LeaderLog_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3, (STRING)_Str4, (STRING)_Str5)
+LeaderLog_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3, (STRING)_Str4, (STRING)_Str5, (STRING)_Str6)
+//And so on...
 ```
-Or a query:
+</details>
+
+<details><summary>Queries:</summary>
+
 ```
 LeaderLog_QRY_Log((STRING)_Type, (STRING)_Str1)
 LeaderLog_QRY_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2)
 LeaderLog_QRY_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3)
+LeaderLog_QRY_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3, (STRING)_Str4)
+LeaderLog_QRY_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3, (STRING)_Str4, (STRING)_Str5)
+LeaderLog_QRY_Log((STRING)_Type, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3, (STRING)_Str4, (STRING)_Str5, (STRING)_Str6)
+//And so on...
 ```
-(The rest of the variations of this procedure/query are omitted, as they're fairly straightforward).
+</details>
+
+#### Log Example
+```
+IF
+TextEventSet("mymod_testrandom")
+AND
+LeaderLib_Random_QRY(1, 19)
+AND
+DB_LeaderLib_Temp_RandomResult(_Ran)
+AND
+IntegertoString(_Ran, _RanStr)
+THEN
+NOT DB_LeaderLib_Temp_RandomResult(_Ran);
+LeaderLog_Log("DEBUG", "[MyMod:TextEventSet(mymod_testrandom)] LeaderLib_Random_QRY: | Result: [",_RanStr,"] | Min: [1], Max: [19]");
+```
 
 ### Log Types
 The `_Type` parameter for **LeaderLog_Log** supports the following types:
