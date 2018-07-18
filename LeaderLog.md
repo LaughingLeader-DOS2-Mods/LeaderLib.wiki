@@ -1,3 +1,17 @@
+  - [LeaderLog_Log](#leaderlog_log)
+    - [Log Types](#log-types)
+    - [Object-Specific Logging](#object-specific-logging)
+      - [LeaderLog_SetTarget](#leaderlog_settarget)
+      - [LeaderLog_SetOneshotTarget](#leaderlog_setoneshottarget)
+    - [Flavouring Status Text Messages](#flavouring-status-text-messages)
+    - [Log Examples](#log-examples)
+      - [Debug](#debug)
+      - [Combat](#combat)
+      - [Status](#status)
+      - [Combine](#combine)
+  - [Real to String](#real-to-string)
+    - [Real Example](#real-example)
+
 # Logging Made Easy
 LeaderLib contains a collection of log functions that make the process of logging relatively simple.
 
@@ -153,7 +167,7 @@ LeaderLog_QRY_RealToString((GUIDSTRING)_Target, (REAL)_Num, (STRING)_CompletionE
 
 If `_CompletionEvent` is set, that event is called after the real is converted, which will allow you to get the value from the object passed in to the event, from the variable called: `"LeaderLog_RealString"`.
 
-### Example:
+### Real Example:
 
 Here, we convert the result of LeaderLib's sine function to a string:
 
