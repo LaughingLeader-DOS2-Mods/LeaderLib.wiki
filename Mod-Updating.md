@@ -55,8 +55,14 @@ Your active goal may also be registered in this bit, if LeaderLib support was ad
 
 Now that we have a basic script in place to register our mod, and update our mod's registered version, we can utilize a procedure that's called when our mod is updated.
 
-Let's say we have a goal, called "MyMod_Skills", that calls the following procedure (define in KB) in INIT:
+Let's say we have a goal, called "MyMod_Skills", that calls the following procedure:
 
+INIT:
+```
+MyMod_Skills_InitSettings();
+```
+
+KB:
 ```
 PROC
 MyMod_Skills_InitSettings()
