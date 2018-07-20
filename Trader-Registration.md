@@ -1,3 +1,22 @@
+# Contents
+- [Registering a Trader](#registering-a-trader)
+  - [Global Characters](#global-characters)
+  - [Root Templates](#root-templates)
+- [Level Configuration](#level-configuration)
+  - [Registering Positions](#registering-positions)
+      - [Position Coordinates](#position-coordinates)
+      - [Position Trigger](#position-trigger)
+      - [Position Object](#position-object)
+      - [Seats](#seats)
+    - [Position Priority](#position-priority)
+    - [Level Requirements](#level-requirements)
+  - [Starting Gold](#starting-gold)
+- [Additional Customization](#additional-customization)
+  - [Dialog](#dialog)
+  - [Creation Event](#creation-event)
+- [Registering Treasure to a Trader](#registering-treasure-to-a-trader)
+- [Trader Registration Example](#trader-registration-example)
+***
 Registering new traders and treasure with LeaderLib's systems is done purely through procedures that add settings to LeaderLib's databases.
 
 # Registering a Trader
