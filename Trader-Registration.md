@@ -197,7 +197,7 @@ LeaderLib_Trader_Register_Position("MyMod.Debug.TestTrader", "LeaderLib_TestLeve
 LeaderLib_Trader_Register_PositionObject("MyMod.Debug.TestTrader", "LeaderLib_TestLevel", ITEMGUID_LLLIB_Debug_TestChest_ff6c9edf-aa21-447a-8bb2-2a647a8dae46);
 
 //Trader Config
-LeaderLib_Trader_Register_StartingGold("LLLIB_LeaderTrader", "LeaderLib_TestLevel", 20000);
+LeaderLib_Trader_Register_StartingGold("MyMod.Debug.TestTrader", "LeaderLib_TestLevel", 20000);
 LeaderLib_Trader_Register_Dialog("MyMod.Debug.TestTrader", "LLLIB_Debug_Trader");
 
 //Trader Treasure
