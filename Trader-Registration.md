@@ -2,6 +2,7 @@
 - [Registering a Trader](#registering-a-trader)
   - [Global Characters](#global-characters)
   - [Root Templates](#root-templates)
+  - [Character Instances](#character-instances)
 - [Level Configuration](#level-configuration)
   - [Registering Positions](#registering-positions)
       - [Position Coordinates](#position-coordinates)
@@ -36,10 +37,22 @@ LeaderLib_Trader_Register_GlobalTrader((STRING)_TraderID, (CHARACTERGUID)_Trader
 As an alternative to global characters, a root template can be registered as a trader. Root template traders will spawn in the levels they're registered to, provided a character with that `_TraderID` doesn't already exist.
 
 ```
-LeaderLib_Trader_Register_Trader((STRING)_TraderID, (STRING)_Template, (INTEGER)_PlaySpawn)
+LeaderLib_Trader_Register_TraderTemplate((STRING)_TraderID, (STRING)_Template, (INTEGER)_PlaySpawn)
 ```
 
 `_PlaySpawn` simply specified whether the spawn animation plays when the trader is created.
+
+## Character Instances
+
+For situations where you'd like to turn an existing character in a LeaderLib trader, you can register their CHARACTERGUID to LeaderLib:
+
+```
+LeaderLib_Trader_Register_TraderInstance((STRING)_TraderID, (STRING)_Template, (STRING)_Level)
+```
+
+If the character is found within the level listed, they'll be added to LeaderLib's "trader spawned" database, and gain the benefits of the trader and treasure systems.
+
+Registered positions are ignored for these kind of traders, since it's assumed that they will already be in position.
 
 # Level Configuration
 
