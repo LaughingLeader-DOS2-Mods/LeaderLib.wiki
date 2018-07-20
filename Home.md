@@ -6,7 +6,7 @@ Check the sidebar for tutorials and documentation.
 
 * Treasure System Tutorial
 * Treasure System Documentation
-* Trader System Tutorial
+* ~[Trader System Tutorial](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Trader-Registration)~
 * Trader System Documentation
 * Item Growth Documentation
 * Behavior Script Helpers Documentation
