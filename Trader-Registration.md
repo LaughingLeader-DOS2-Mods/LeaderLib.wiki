@@ -47,7 +47,7 @@ LeaderLib_Trader_Register_TraderTemplate((STRING)_TraderID, (STRING)_Template, (
 For situations where you'd like to turn an existing character in a LeaderLib trader, you can register their CHARACTERGUID to LeaderLib:
 
 ```
-LeaderLib_Trader_Register_TraderInstance((STRING)_TraderID, (STRING)_Template, (STRING)_Level)
+LeaderLib_Trader_Register_TraderInstance((STRING)_TraderID, (CHARACTERGUID)_Trader, (STRING)_Level)
 ```
 
 If the character is found within the level listed, they'll be added to LeaderLib's "trader spawned" database, and gain the benefits of the trader and treasure systems.
