@@ -11,5 +11,6 @@ Check the sidebar for tutorials and documentation.
 * Item Growth Documentation
 * Behavior Script Helpers Documentation
 * Follower System Documentation
+* Guide for setting up git with LeaderLib, for easy updating
 
 ...And more!
