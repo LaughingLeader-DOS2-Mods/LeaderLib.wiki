@@ -10,7 +10,7 @@ Ideally you should have the following:
 ## The Registered Mods Database
 The following database is used by LeaderLib (and associated mods) to store relevant info:
 ```
-DB_Mods_Registered(_ModName, _AuthorName, _Version)
+DB_Mods_Registered(_ModID, _AuthorName, _Version)
 ```
 The goal is for each mod to only ever have one entry.
 
