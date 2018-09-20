@@ -1,5 +1,7 @@
 _This guide assumes you know your way around story scripting. If you need help getting started, check out this tutorial: [Your First Story Script](https://docs.larian.game/Your_First_Story_Script)._
 
+_Additionally, mod menu registeration requires the mod itself be registered to LeaderLib, so be sure to check out the [previous](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Tutorial:-Creating-an-Updater-Script) tutorial if you haven't set that up._
+
 Now that your mod is properly registered to the central mods database, you can add a dependency-free integration with LeaderLib by registering an active goal and a mod menu.
 
 ## Getting Started
