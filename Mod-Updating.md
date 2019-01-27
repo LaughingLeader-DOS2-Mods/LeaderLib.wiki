@@ -80,13 +80,13 @@ Now, here's the problem: What if, later on in development, we decide to add more
 
 To get around this problem, we can use a procedure LeaderLib calls when a mod's version changes:
 ```
-LeaderUpdater_ModUpdated((STRING)_ModID, (STRING)_Author, (STRING)_PastVersion)
+LeaderUpdater_ModUpdated((STRING)_ModID, (STRING)_Author, (STRING)_PastVersion, (STRING)_NewVersion)
 ```
 Updating your mod's databases when the version changes is as simple as adding some new rules for this procedure. In our case, let's say we update "MyMod" to version "1.1.0.0", and we need to update our `DB_MyMod_Skills_SkillToStatus` database. We can do so by adding a new rule to `MyMod_Skills`:
 
 ```
 PROC
-LeaderUpdater_ModUpdated("MyMod", "Author", (STRING)_PastVersion)
+LeaderUpdater_ModUpdated("MyMod", "Author", (STRING)_PastVersion, (STRING)_NewVersion)
 AND
 LeaderLib_StringExt_QRY_VersionIsLessThan(_PastVersion, 1, 1, 0, 0)
 THEN
