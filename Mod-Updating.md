@@ -78,7 +78,7 @@ When this goal is first initialized, this procedure is called, and our database 
 
 Now, here's the problem: What if, later on in development, we decide to add more entries to `DB_MyMod_Skills_SkillToStatus`? Existing saves that used our mod won't get these new entries, since the goal has already been initialized.
 
-To get around this problem, we can use a procedure LeaderLib calls when a mod's version changes:
+To get around this problem, we can use a procedure LeaderLib calls when a register mod version changes:
 ```
 LeaderUpdater_ModUpdated((STRING)_ModID, (STRING)_Author, (STRING)_PastVersion, (STRING)_NewVersion)
 ```
