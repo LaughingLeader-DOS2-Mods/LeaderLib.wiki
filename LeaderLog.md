@@ -68,13 +68,33 @@ Type | Description
 ------------ | -------------
 DEBUG | The most common log type. Writes a message to the message log in the editor.
 TRACE | Similar to DEBUG, but traces are disabled by default, and enabled with the global flag "LeaderLog_Trace_Enabled".
-COMBAT | Writes the message to the combat log via a target object.
-STATUS | Displays the message as a status text on a target object. 
 COMBINE | Used to combine strings into one, turning the log function into a more advanced StringConcatenate. 
-
+COMBAT | Writes the message to the combat log via a target object. Limited to 255 characters (larger strings cause crashes!)
+STATUS | Displays the message as a status text on a target object.
+NOTIFICATION | Writes the message to a target player's notification panel (255 char limit!).
 ### Object-Specific Logging
 
-Logging types "COMBAT" and "STATUS" require a target to work. You can set a target with the following procedures/queries:
+Logging types "COMBAT", "STATUS", and "NOTIFICATION" require a target to work.
+
+You can log a message to a target directly with:
+
+#### LeaderLog_LogTarget
+```
+LeaderLog_LogTarget((STRING)_Type, (GUIDSTRING)_Target, (STRING)_Str1)
+LeaderLog_LogTarget((STRING)_Type, (GUIDSTRING)_Target, (STRING)_Str1, (STRING)_Str2)
+LeaderLog_LogTarget((STRING)_Type, (GUIDSTRING)_Target, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3)
+//And so on...
+```
+
+#### LeaderLog_QRY_LogTarget
+```
+LeaderLog_QRY_LogTarget((STRING)_Type, (GUIDSTRING)_Target, (STRING)_Str1)
+LeaderLog_QRY_LogTarget((STRING)_Type, (GUIDSTRING)_Target, (STRING)_Str1, (STRING)_Str2)
+LeaderLog_QRY_LogTarget((STRING)_Type, (GUIDSTRING)_Target, (STRING)_Str1, (STRING)_Str2, (STRING)_Str3)
+//And so on...
+```
+
+Or set a general log target with:
 
 #### LeaderLog_SetTarget
 `LeaderLog_SetTarget` has the advantage of allowing multiple targets be set for the same message. Messages will keep displaying for the targets set until they are cleared.
