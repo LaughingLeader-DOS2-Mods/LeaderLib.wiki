@@ -16,16 +16,16 @@ For example, let's say I have a mod called "Mimicry", and I prefix my scripts wi
 
 To start things off, we'll need to register our mod and our mod's current version to the LeaderUpdater. Create a new updater story script, and add this to the INIT section:
 ```
-LeaderUpdater_Register_Mod("MyMod", "Author", "1.0.0.0");
+LeaderUpdater_Register_Mod("MyMod", "Author", 1,0,0,0);
 LeaderUpdater_Register_ActiveGoal("MyMod", "Author", "MyMod_ZZZ_Updater");
 ```
-Replace `MyMod` with the ID you want for your mod, `Author` with the name you want (such as a username), and "1.0.0.0" with your mod's version.
+Replace `MyMod` with the ID you want for your mod, `Author` with the name you want (such as a username), and 1,0,0,0 with your mod's version numbers.
 
 For the second procedure, `LeaderUpdater_Register_ActiveGoal`, you'll also need to replace `MyMod_ZZZ_Updater` with the name of a script that will always be active while your mod is enabled.
 
 Let's break down what these procedures do:
 ```
-LeaderUpdater_Register_Mod((STRING)_ModID, (STRING)_Author, (STRING)_Version)
+LeaderUpdater_Register_Mod((STRING)_ModID, (STRING)_Author, (INTEGER)_Major, (INTEGER)_Minor, (INTEGER)_Revision, (INTEGER)_Build)
 ```
 This procedure simply registers your mod with a specific version. Pre-existing registered versions that specific combination of `_ModID` and `_Author` are cleared, and an update procedure is called.
 
@@ -42,9 +42,9 @@ Now that we have an initial registration set up, what do we do for existing save
 IF
 GameStarted(_,_)
 AND
-LeaderUpdater_QRY_ModUpdateNeeded("MyMod", "Author", "1.0.0.0")
+LeaderUpdater_QRY_ModUpdateNeeded("MyMod", "Author", 1,0,0,0)
 THEN
-LeaderUpdater_Register_Mod("MyMod", "Author", "1.0.0.0");
+LeaderUpdater_Register_Mod("MyMod", "Author", 1,0,0,0);
 ```
 
 As before, replace the values used in the query and procedure with ones for your mod. We use a query here, `LeaderUpdater_QRY_ModUpdateNeeded`, to check if the version passed in is registered with LeaderLib. IF it isn't, we simple register the new version, which will clear out the previous.
@@ -88,7 +88,7 @@ Updating your mod's databases when the version changes is as simple as adding so
 PROC
 LeaderUpdater_ModUpdated("MyMod", "Author", (STRING)_PastVersion, (STRING)_NewVersion)
 AND
-LeaderLib_StringExt_QRY_VersionIsLessThan(_PastVersion, 1, 1, 0, 0)
+LeaderLib_StringExt_QRY_VersionIsLessThan(_PastVersion, 1,1,0,0)
 THEN
 SysClear("DB_MyMod_Skills_SkillToStatus", 2); // Start fresh
 MyMod_Skills_InitSettings();
