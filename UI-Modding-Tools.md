@@ -43,7 +43,7 @@ The [ActionScript & MXML vscode extension](https://as3mxml.com/#install-extensio
 ```
 
 ## Creating an asconfig.json  
-This part is more for when you have a project with scripts set up, but the final thing the extension needs is a config file to specify the flash version and project type. Create a file named `asconfig.json` in your workspace and add the following text to it:
+This part is more for when you have a project with scripts set up, but the final requirement the extension needs is a config file to specify the flash version and project type. Create a file named `asconfig.json` in your workspace and add the following text to it:
 ```json
 {
 	"mainClass": "MainTimeline",
