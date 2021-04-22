@@ -75,7 +75,8 @@ OutputFolder | This is the folder path you want the GUI fla files exported to. T
 InputFolder | This is the input folder containing the GUI files, i.e. Public/Game/GUI, Public/Game/GUI/GM
 
 ## Batch Replace Scripts
-A more advanced command, JPEXS allows you to replace scripts inside existing swf files. Most of the time this isn't necessary, but LeaderLib does this to extend the functionality of optionsSettings beyond what's available.
+A more advanced command, JPEXS allows you to replace scripts inside existing swf files.  
+Most of the time this isn't necessary, but LeaderLib does utilize this to extend the functionality of optionsSettings beyond what's available.
 
 ```bat
 ffdec.bat -replace SourceSwf OutputSwf className scriptFile className2 scriptFile2
