@@ -75,7 +75,7 @@ OutputFolder | This is the folder path you want the GUI fla files exported to. T
 InputFolder | This is the input folder containing the GUI files, i.e. Public/Game/GUI, Public/Game/GUI/GM
 
 ## Batch Replace Scripts
-A more advanced command, JPEXS allows you to replace scripts inside existing swf files.  
+JPEXS allows you to replace scripts and symbols inside of existing swf files, without needing to export it to fla and break the ImportAssets2 tags by publishing it through flash.  
 Most of the time this isn't necessary, but LeaderLib does utilize this to extend the functionality of optionsSettings beyond what's available.
 
 ```bat
