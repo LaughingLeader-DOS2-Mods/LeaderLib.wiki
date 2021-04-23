@@ -76,7 +76,7 @@ InputFolder | This is the input folder containing the GUI files, i.e. Public/Gam
 
 ## Batch Replace Scripts
 JPEXS allows you to replace scripts and symbols inside of existing swf files, without needing to export it to fla and break the ImportAssets2 tags by publishing it through flash.  
-Most of the time this isn't necessary, but LeaderLib does utilize this to extend the functionality of optionsSettings beyond what's available.
+Most of the time this isn't necessary, but [LeaderLib does utilize this to extend the functionality of optionsSettings beyond what's available](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/blob/master/Flash/UIOverrides/Build_optionsSettings.bat).
 
 ```bat
 ffdec.bat -replace SourceSwf OutputSwf className scriptFile className2 scriptFile2
