@@ -5,6 +5,7 @@ This is the version of Flash Larian/iggy uses for their modified flash player. Y
 * [ActionScript & MXML in Visual Studio Code Extension](https://as3mxml.com/#install-extension)
 * Flex SDK [Google Drive](https://drive.google.com/file/d/1xdE4IQDek6QxBFAjWwwFJP4T46xhpf03/view?usp=sharing) | [Possible Future Broken Adobe Link](fpdownload.adobe.com/pub/flex/sdk/builds/flex4.6/flex_sdk_4.6.0.23201B.zip)  
 The Google Drive Flex SDK link contains the flash libraries already set up, so it just needs to be extracted somewhere. This is used by the vscode extension. 
+* [Google Drive folder with related flash files](https://drive.google.com/drive/folders/1P4Uyru_WM_DxW1qdPY6z5Zhuo42kBCKy)
 
 The Adobe link will need the required playerglobal.swc and Flash CS3 libraries placed in `flex_sdk_4.6\frameworks` like so:
 ```
