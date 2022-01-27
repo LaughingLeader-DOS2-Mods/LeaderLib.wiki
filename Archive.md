@@ -1,6 +1,6 @@
 # Archive
 
-These are older tutorials that can be considered deprecated, as the preferred way to interact with LeaderLib is through lua scripting and the script extender.
+These are old tutorials that can be considered deprecated, as the preferred way to interact with LeaderLib is through lua scripting and the script extender.
 
 ## Tutorials:
 * [Direct Dependency](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Old/Direct-Dependency)
