@@ -14,9 +14,11 @@
 	- [Bootstrap Scripts](#bootstrap-scripts)
 - [Testing a Script](#testing-a-script)
 	- [Iterating Script Changes](#iterating-script-changes)
-		- [Reseting Scripts](#reseting-scripts)
+		- [Resetting Scripts](#resetting-scripts)
 			- [LeaderLib Reset Event](#leaderlib-reset-event)
 - [Using the Extender Console](#using-the-extender-console)
+	- [Modifying a Skill](#modifying-a-skill)
+	- [Exporting an Object's Properties](#exporting-an-objects-properties)
 ## Prerequisites  
 
 This tutorial assumes you have generated a new mod project using the Divinity Engine 2 editor tool.
@@ -245,7 +247,6 @@ Once in-game, let's modify our `Shared.lua` script and add a new listener functi
 ```lua
 Ext.RegisterListener("SessionLoaded", function()
 	Ext.Print(string.format("[%s] SessionLoaded running. [%s]", Ext.GetModInfo(ModuleUUID).Name, Ext.IsClient() and "CLIENT" or "SERVER"))
-	
 
 	local mods = {}
 
@@ -269,7 +270,7 @@ This will print the list of active mods to the console. `Ext.Dump` in particular
 
 Now for a very important step.
 
-#### Reseting Scripts  
+#### Resetting Scripts  
 
 1. Go to the extender console window, and hit enter to enable text input.
 2. Next, type `silence off` and hit enter to send the command. This will allow print messages to appear in the window while in input mode.
@@ -301,6 +302,8 @@ end)
 
 The script extender consoles allows you to run lua code directly. This is extremely useful as you can use it to test things, or acquire more information.  
 
+### Modifying a Skill  
+
 Let's use the console to add a skill, then change the skill on the fly.
 
 In the console window, enter the following:
@@ -330,3 +333,13 @@ Ext.SyncStat(id, false)
 Here we're modifying the skill's attributes, then finally syncing it with Ext.SyncStat. Syncing is necessary for the changes to show up on the client-side as well. The second parameter, false, tells the extender we _don't_ want it to store our changes in the save. We're just testing the skill for now.
 
 All of this allows you to quickly test different skill changes without needing to reload all stats via gift bag toggling or restarting the game, making iterating skill changes easier.
+
+### Exporting an Object's Properties  
+
+Saving an object's properties to a file is an easy way to analyze data and learn function/variable names.  
+
+`Ext.DumpExport` is similar to `Ext.Dump`, except it outputs the result to a string. From there we can save that string to a json file, like so:
+
+```lua
+Ext.SaveFile("Dumps/EsvCharacter.json", Ext.DumpExport(Ext.GetCharacter(CharacterGetHostCharacter())))
+```
