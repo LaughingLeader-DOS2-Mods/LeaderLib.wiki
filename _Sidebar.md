@@ -2,7 +2,7 @@
 
 ### Tutorials
 
-* [Setting up Lua Scripting](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Tutorial-Lua-Setup)
+* [Setting up Lua Scripting](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/Lua-Setup)
 ### Resources:
 * [UI Modding Tools](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/wiki/UI-Modding-Tools)
 * [Sample Scripts](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/tree/master/Samples)
