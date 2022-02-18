@@ -231,7 +231,9 @@ Ext.RegisterListener("StatsLoaded", function()
 end)
 ```
 
-This code registers a function to the "StatsLoaded" listener, which runs when you're loading into the main menu on the client, and when you're loading a save or starting a new game on the server. `ModuleUUID` is a global variable the extender automatically sets for each mod. This is the mod's UUID, stored in your mod's scripting environment.
+This code registers a function to the "StatsLoaded" listener, which runs when you're loading into the main menu on the client, and when you're loading a save or starting a new game on the server. 
+
+`ModuleUUID` is a global variable the extender automatically sets for each mod. This is your mod's UUID, stored in your mod's individual scripting environment.
 
 Run the game with your mod active, and you should see text like this in the extender console:
 ```css
