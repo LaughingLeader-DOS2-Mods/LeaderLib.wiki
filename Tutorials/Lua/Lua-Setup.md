@@ -14,7 +14,7 @@
 	- [Bootstrap Scripts](#bootstrap-scripts)
 - [Setting up a LeaderLib Dependency](#setting-up-a-leaderlib-dependency)
 	- [Adding a LeaderLib Dependency to meta.lsx](#adding-a-leaderlib-dependency-to-metalsx)
-	- [Configuring the Lua Script Environment](#configuring-the-lua-script-environment)
+	- [Configuring the Lua Environment](#configuring-the-lua-environment)
 	- [Configuring VSCode for LeaderLib](#configuring-vscode-for-leaderlib)
 		- [Setting up the Workspace Folder](#setting-up-the-workspace-folder)
 		- [Adding the Folder to the Workspace Library](#adding-the-folder-to-the-workspace-library)
@@ -243,7 +243,7 @@ If you wish to use the various helpers/systems LeaderLib provides, you'll need t
 
 This will ensure the game loads LeaderLib before you mod, so you can use everything from the Lua scripts immediately.
 
-### Configuring the Lua Script Environment
+### Configuring the Lua Environment
 
 The next step is to use a LeaderLib helper to configure your mod's environment to use LeaderLib's globals. This makes auto-completion easier, as you'll be able to use the LeaderLib globals directly, instead of through Mods.LeaderLib.
 
@@ -256,6 +256,11 @@ Mods.LeaderLib.Import(Mods.MyModTable)
 Replace `MyModTable` with the ModTable value you used in `OsiToolsConfig.json`. The Import function will setup your mod's scripting environment to check inside LeaderLib's environment when you use a global key that doesn't exist in your mod, such as GameHelpers.
 
 With that, you can use the various LeaderLib helpers directly.
+
+Example from Weapon Expansion:
+![Weapon Expansion Import Usage](https://i.imgur.com/bzxmUTM.png)
+
+Notice that the Import function is used after several lines of declaring globals. This is to ensure you don't accidentally overwrite a LeaderLib global using the same name.
 
 ### Configuring VSCode for LeaderLib
 
