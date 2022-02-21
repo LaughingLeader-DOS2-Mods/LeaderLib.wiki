@@ -12,6 +12,12 @@
 - [Scripting Setup](#scripting-setup)
 	- [Extender References](#extender-references)
 	- [Bootstrap Scripts](#bootstrap-scripts)
+- [Setting up a LeaderLib Dependency](#setting-up-a-leaderlib-dependency)
+	- [Adding a LeaderLib Dependency to meta.lsx](#adding-a-leaderlib-dependency-to-metalsx)
+	- [Configuring the Lua Script Environment](#configuring-the-lua-script-environment)
+	- [Configuring VSCode for LeaderLib](#configuring-vscode-for-leaderlib)
+		- [Setting up the Workspace Folder](#setting-up-the-workspace-folder)
+		- [Adding the Folder to the Workspace Library](#adding-the-folder-to-the-workspace-library)
 - [Testing a Script](#testing-a-script)
 	- [Iterating Script Changes](#iterating-script-changes)
 		- [Resetting Scripts](#resetting-scripts)
@@ -212,6 +218,84 @@ Mods\ModName_UUID\Story\RawFiles\Lua\Server\SkillMechanics.lua
 ```
 BootstrapServer would load `SkillMechanics.lua` with `Ext.Require("Server/SkillMechanics.lua")`, and BootstrapClient would load `Tooltips.lua` with `Ext.Require("Client/Tooltips.lua")`. Script loading only needs to happen once.
 
+## Setting up a LeaderLib Dependency
+
+If you wish to use the various helpers/systems LeaderLib provides, you'll need to set up a dependency.
+
+### Adding a LeaderLib Dependency to meta.lsx
+
+1. Open your meta.lsx file directly in `Mods\ModName_UUID\meta.lsx`. You can open this file in any text editor, such as VSCode.
+2. Locate your Dependencies node in the file, and add the following LeaderLib node to the children, like so:
+```xml
+<node id="Dependencies">
+    <children>
+    <node id="ModuleShortDesc">
+        <attribute id="Folder" value="LeaderLib_543d653f-446c-43d8-8916-54670ce24dd9" type="30" />
+        <attribute id="MD5" value="" type="23" />
+        <attribute id="Name" value="LeaderLib - Definitive Edition" type="22" />
+        <attribute id="UUID" value="7e737d2f-31d2-4751-963f-be6ccc59cd0c" type="22" />
+        <attribute id="Version" value="387186699" type="4" />
+    </node>
+    </children>
+</node>
+```
+3. Save the file.
+
+This will ensure the game loads LeaderLib before you mod, so you can use everything from the Lua scripts immediately.
+
+### Configuring the Lua Script Environment
+
+The next step is to use a LeaderLib helper to configure your mod's environment to use LeaderLib's globals. This makes auto-completion easier, as you'll be able to use the LeaderLib globals directly, instead of through Mods.LeaderLib.
+
+In a script loaded by both client and server (such as "Shared.lua", [as detailed below](#testing-a-script)), add the following line of code _after_ defining your mod's globals:
+
+```lua
+Mods.LeaderLib.Import(Mods.MyModTable)
+```
+
+Replace `MyModTable` with the ModTable value you used in `OsiToolsConfig.json`. The Import function will setup your mod's scripting environment to check inside LeaderLib's environment when you use a global key that doesn't exist in your mod, such as GameHelpers.
+
+With that, you can use the various LeaderLib helpers directly.
+
+### Configuring VSCode for LeaderLib
+
+To get auto-completion working with LeaderLib's helpers, we'll need to configure a folder for it in the VSCode workspace, just like the extender scripts.
+
+#### Setting up the Workspace Folder  
+
+Either clone the LeaderLib repository with git somewhere, or download it directly here:  
+[https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/archive/refs/heads/master.zip](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib/archive/refs/heads/master.zip)
+
+If you're familiar with git, the git cloning method is preferred, as that will allow you to update your local copy with a command.
+
+With the repository copied locally, add the following folder to your VSCode workspace:
+```
+Mods\LeaderLib_543d653f-446c-43d8-8916-54670ce24dd9\Story\RawFiles\Lua
+```
+
+Adding this to the .code-workspace file directly may look like this:
+```json
+{
+	"path": "G:\\Modding\\DOS2DE\\ExternalMods\\LeaderLib\\Mods\\LeaderLib_543d653f-446c-43d8-8916-54670ce24dd9\\Story\\RawFiles\\Lua",
+	"name": "LeaderLib"
+}
+```
+
+Just like with the extender scripts, **we don't want this folder to be included in our mod directly**. It's just a reference, so the Lua extension parses it for auto-completion.
+
+#### Adding the Folder to the Workspace Library  
+
+You may also wish to add this folder to the global `Lua.workspace.library` setting in your VSCode user settings. Press CTRL + Shift + P in VSCode to open the command interface at the top, then enter `Open Settings (JSON)` to open your user settings file. Locate the `Lua.workspace.library` setting, or add it if it doesn't exist. 
+
+Add LeaderLib's Lua folder to the library, like so:
+```json
+"Lua.workspace.library": [
+    "G:\\Modding\\DOS2DE\\ExtenderScripts",
+    "G:\\Modding\\DOS2DE\\ExternalMods\\LeaderLib\\Mods\\LeaderLib_543d653f-446c-43d8-8916-54670ce24dd9\\Story\\RawFiles\\Lua"
+]
+```
+
+With these two changes, you may need to restart VSCode. You then should get auto-completion with LeaderLib's globals, such as `GameHelpers`, `Common`, `RegisterSkillListener`.
 ## Testing a Script
 
 I recommend creating a script both bootstraps load:
