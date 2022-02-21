@@ -243,6 +243,8 @@ If you wish to use the various helpers/systems LeaderLib provides, you'll need t
 
 This will ensure the game loads LeaderLib before you mod, so you can use everything from the Lua scripts immediately.
 
+From here, this dependency will work **as long as you have a LeaderLib pak in your Mods folder**, even if testing your mod in the editor. Using LeaderLib as a dependency from pak is the recommended method, as it's easier to stay up-to-date via workshop updates, since assets are omitted from the repository.
+
 ### Configuring the Lua Environment
 
 The next step is to use a LeaderLib helper to configure your mod's environment to use LeaderLib's globals. This makes auto-completion easier, as you'll be able to use the LeaderLib globals directly, instead of through Mods.LeaderLib.
