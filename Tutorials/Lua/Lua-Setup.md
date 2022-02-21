@@ -260,7 +260,7 @@ With that, you can use the various LeaderLib helpers directly.
 Example from Weapon Expansion:
 ![Weapon Expansion Import Usage](https://i.imgur.com/bzxmUTM.png)
 
-Notice that the Import function is used after several lines of declaring globals. This is to ensure you don't accidentally overwrite a LeaderLib global using the same name.
+Notice that the Import function is used after several lines of declaring globals. This is to ensure we don't accidentally overwrite a LeaderLib global using the same name.
 
 ### Configuring VSCode for LeaderLib
 
