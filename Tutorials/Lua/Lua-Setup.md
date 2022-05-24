@@ -186,7 +186,7 @@ Custom procs/queries can also be used, but *Osiris-related calls/queries/procs m
 
 ### Bootstrap Scripts
 
-To finally begin lua scripting, we need to create the two script files the extender looks. These are our entry points into lua scripting, and from there we can load other scripts.
+To finally begin lua scripting, we need to create the two script files the extender looks for. These are our entry points into lua scripting, and from there we can load other scripts.
 
 Create the Lua script folder:
 ```
