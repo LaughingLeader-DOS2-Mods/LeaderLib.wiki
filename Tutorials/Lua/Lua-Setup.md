@@ -37,7 +37,6 @@ VSCode is the preferred editor for Divinity scripting. Install the following:
 
 * [VSCode Download](https://code.visualstudio.com/download)
 * [Lua Extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua)
-* [Osiris Extension (Unofficial Fork)](https://github.com/laughingleader/divinity-vscode/releases/latest)
 
 #### Workspace Setup  
 
