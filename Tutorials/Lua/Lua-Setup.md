@@ -176,11 +176,11 @@ Contains the public API for tooltips listeners, which allow you to manipulate to
 If you want Osiris scripting definitions in Lua, grab the following reference scripts (again, not including these in your mod at all):  
 
 * [calls.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/calls.lua)  
-All the various Osiris calls.
-* [nrd.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/nrd.lua)  
-All the various NRD (Script Extender) Osiris functions.
+All the Osiris calls, such as CharacterAddSkill.
 * [queries.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/queries.lua)  
-Osiris queries.
+All the Osiris queries, such as CharacterHasSkill.
+* [nrd.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/nrd.lua)  
+All the various NRD (Script Extender) Osiris functions, whether they be a call or query.
 
 Custom procs/queries can also be used, but *Osiris-related calls/queries/procs must be used in an Osiris script somewhere for Lua to be able to use it, even if the Osiris script in question never actually activates*. LeaderLib already handles making everything Osiris-related work in Lua.
 
