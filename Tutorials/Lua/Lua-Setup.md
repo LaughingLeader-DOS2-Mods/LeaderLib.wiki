@@ -108,9 +108,7 @@ What we want to enable lua scripting are the following settings:
     "RequiredExtensionVersion": 55,
     "ModTable": "REPLACE_ME_WITH_YOUR_MOD_ID",
     "FeatureFlags": [
-        "OsirisExtensions",
-        "Lua",
-        "Preprocessor"
+        "Lua"
     ]
 }
 ```
