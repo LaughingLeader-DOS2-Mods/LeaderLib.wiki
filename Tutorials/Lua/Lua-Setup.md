@@ -119,10 +119,14 @@ With this file set, the extender will enable lua scripting for your mod, and loo
 | ----------- | ----------- |
 | RequiredExtensionVersion | This is the required extender version, and is used to enable some additional features, so generally this is always the latest. |
 | ModTable | The table key name used for your mod's scripting environment. Must be unique, and can be accessed in scripting within the global Mods table (Mods.LeaderLib for instance). |
-| FeatureFlags | An array of flags to enable for the mod. |
-| OsirisExtensions | Enables the various NRD_ Osiris functions. You can use these in lua too, though most things have a better lua equivalent now. |
+| FeatureFlags | An array of specific flags to enable for the mod. |
+
+##### Feature Flags
+| ID | Description |
+| ----------- | ----------- |
+| OsirisExtensions | Enables the various `NRD` Osiris functions. You can use these in lua too, though most things have a better lua equivalent now. |
 | Lua | Simply enables Lua scripting. Must have a ModTable set. |
-| Preprocessor | This allows you to define blocks of rules as extender-only or no-extender. Useful when you need to define Osiris rules that should be disabled/enabled in a no extender/extender context. |
+| Preprocessor | This allows you to define blocks of rules as extender-only or no-extender in Osiris scripting. Useful when you need to define Osiris rules that should be disabled/enabled in a no extender/extender context, such as making the extender optional for a mod. |
 
 #### OsirisExtenderSettings.json  
 
