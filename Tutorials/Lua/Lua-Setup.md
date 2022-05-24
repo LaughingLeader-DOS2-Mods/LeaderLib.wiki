@@ -121,7 +121,7 @@ With this file set, the extender will enable lua scripting for your mod, and loo
 | ModTable | The table key name used for your mod's scripting environment. Must be unique, and can be accessed in scripting within the global Mods table (Mods.LeaderLib for instance). |
 | FeatureFlags | An array of specific flags to enable for the mod. |
 
-##### Feature Flags
+**Feature Flags**  
 | ID | Description |
 | ----------- | ----------- |
 | Lua | Simply enables Lua scripting. Must have a ModTable set. |
