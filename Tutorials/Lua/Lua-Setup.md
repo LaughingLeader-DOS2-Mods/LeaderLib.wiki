@@ -166,20 +166,20 @@ Finally with our workspace and the script extender all set up, we can begin to s
 
 First grab copies of the various extender scripts here, and place them in a folder external to your mod (such as `C\\DOS2Modding\\ExtenderScripts`). We don't want to include these in our mod, just use them in vscode for referencing and auto-completion.
 
-* [ExtIdeHelpers.lua](https://github.com/Norbyte/ositools/blob/master/OsiInterface/Misc/ExtIdeHelpers.lua)
+* [ExtIdeHelpers.lua](https://github.com/Norbyte/ositools/blob/master/OsiInterface/Misc/ExtIdeHelpers.lua)  
 The most important script reference, as it includes all the various extender functions, type information, etc.
-* [Game.Math.lua](https://github.com/Norbyte/ositools/blob/master/OsiInterface/LuaScripts/Game.Math.lua)
+* [Game.Math.lua](https://github.com/Norbyte/ositools/blob/master/OsiInterface/LuaScripts/Game.Math.lua)  
 Math functions used to calculate things like skill damage and skill damage tooltips, or the function that processes hits, all transcribed in lua. These are usable via the Game.Math global.
-* [Game.Tooltip.lua](https://github.com/Norbyte/ositools/blob/master/OsiInterface/LuaScripts/Game.Tooltip.lua)
+* [Game.Tooltip.lua](https://github.com/Norbyte/ositools/blob/master/OsiInterface/LuaScripts/Game.Tooltip.lua)  
 Contains the public API for tooltips listeners, which allow you to manipulate tooltips. If you plan on using LeaderLib, skip this, as we have an extended version with more tooltip support (including controller mode tooltips).
 
 If you want Osiris scripting definitions in Lua, grab the following reference scripts (again, not including these in your mod at all):  
 
-* [calls.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/calls.lua)
+* [calls.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/calls.lua)  
 All the various Osiris calls.
-* [nrd.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/nrd.lua)
+* [nrd.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/nrd.lua)  
 All the various NRD (Script Extender) Osiris functions.
-* [queries.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/queries.lua)
+* [queries.lua](https://github.com/LaughingLeader-DOS2-Mods/OsirisExtenderTools/blob/master/definitions/queries.lua)  
 Osiris queries.
 
 Custom procs/queries can also be used, but *Osiris-related calls/queries/procs must be used in an Osiris script somewhere for Lua to be able to use it, even if the Osiris script in question never actually activates*. LeaderLib already handles making everything Osiris-related work in Lua.
