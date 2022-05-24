@@ -124,8 +124,8 @@ With this file set, the extender will enable lua scripting for your mod, and loo
 ##### Feature Flags
 | ID | Description |
 | ----------- | ----------- |
-| OsirisExtensions | Enables the various `NRD` Osiris functions. You can use these in lua too, though most things have a better lua equivalent now. |
 | Lua | Simply enables Lua scripting. Must have a ModTable set. |
+| OsirisExtensions | Enables the various `NRD` Osiris functions. You can use these in lua too, though most things have a better lua equivalent now. |
 | Preprocessor | This allows you to define blocks of rules as extender-only or no-extender in Osiris scripting. Useful when you need to define Osiris rules that should be disabled/enabled in a no extender/extender context, such as making the extender optional for a mod. |
 
 #### OsirisExtenderSettings.json  
