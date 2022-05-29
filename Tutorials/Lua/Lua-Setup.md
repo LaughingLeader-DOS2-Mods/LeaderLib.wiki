@@ -83,6 +83,10 @@ This is a basic workspace file that includes two folders - Your mod's Mods\ and 
 
 The last folder, "Extender", should be a folder you create somewhere, external to your actual mod, that we'll use to store the extender reference scripts in. These allow auto-completion with the Lua extension, so we don't need to guess property names. We include this in the Lua.workspace.library property as well, so the globals are included in auto-completion for scripts in other workspace folders.
 
+##### Note About Lua.workspace.library
+
+Each individual folder in a workspace is treated as its own isolated lua environment. The `Lua.workspace.library` setting is what allows Lua globals, from the included folders, to show up these isolated environments. Therefore, if you want a mod or the extender's globals to show up when working on a mod, folders need to be added to `Lua.workspace.library`, as adding a folder to the workspace itself won't work for this purpose.
+
 Lua.workspace.preloadFileSize is needed if your ExtenderScripts folder includes the various definitions for Osiris functions as well (all usable in lua).
 
 The search.exclude setting lets us ignore the various osi compilation files from searching, so if you look for an Osiris function, it should either show your code or story_header.div.
