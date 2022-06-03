@@ -92,7 +92,7 @@ The last folder, "Extender", should be a folder you create somewhere, external t
 
 Each individual folder in a workspace is treated as its own isolated lua environment. The `Lua.workspace.library` setting is what allows Lua globals, from the included folders, to show up these isolated environments. Therefore, if you want a mod or the extender's globals to show up when working on a mod, folders need to be added to `Lua.workspace.library`, as adding a folder to the workspace itself won't work for this purpose.
 
-The folder you add extender references to (see [Extender References](#extender-references) should be included in this `Lua.workspace.library` setting, if you want extender auto-completion.
+The folder you add extender references to (see [Extender References](#extender-references)) should be included in this `Lua.workspace.library` setting, if you want extender auto-completion.
 
 ##### Other Settings
 
