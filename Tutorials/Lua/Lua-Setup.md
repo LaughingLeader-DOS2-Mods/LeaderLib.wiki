@@ -73,7 +73,7 @@ Edit it with your preferred text editor (Notepad, Notepad++, etc. VSCode may try
 			"Osi"
 		],
 		"Lua.workspace.library": [
-			"C\\DOS2Modding\\ExtenderScripts"
+			"C:\\DOS2Modding\\ExtenderScripts"
 		],
 	}
 }
