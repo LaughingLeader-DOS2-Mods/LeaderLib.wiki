@@ -84,7 +84,7 @@ Edit it with your preferred text editor (Notepad, Notepad++, etc. VSCode may try
 
 This is a basic workspace file that includes two folders - Your mod's Mods\ and Public\ folders. Be sure to replace the path values with the actual path to your mod's folders, replacing `\` with `\\`. 
 
-The last folder, "Extender", should be a folder you create somewhere, external to your actual mod, that we'll use to store the extender reference scripts in. Including this folder allows jumping to a definition/source via CTRL + left clicking functions or types, so we can easily view properties/definitions. 
+The last folder, "Extender", should be a folder you create external to your actual mod. We'll use that folder to store extender reference scripts. Including this folder in the workspace allows jumping to a definition/source when CTRL + left clicking functions or types, allowing us to easily view properties/definitions. 
 
 **This folder must be included in the `Lua.workspace.library` setting as well, so the global variables in the extender automatically show up in every lua environment.** Without this setting, you will get warnings of an "undefined global" when trying to use the Ext table, and you won't have auto-completion.
 
