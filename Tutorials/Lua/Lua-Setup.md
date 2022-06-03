@@ -5,6 +5,8 @@
 - [Prerequisites](#prerequisites)
 	- [VSCode Setup](#vscode-setup)
 		- [Workspace Setup](#workspace-setup)
+			- [Lua.workspace.library](#luaworkspacelibrary)
+			- [Other Settings](#other-settings)
 	- [Script Extender Setup](#script-extender-setup)
 		- [Updater](#updater)
 		- [OsiToolsConfig.json](#ositoolsconfigjson)
@@ -67,14 +69,15 @@ Edit it with your preferred text editor (Notepad, Notepad++, etc. VSCode may try
 			"**/*.osi": true,
 			"**/*.dat": true
 		},
-		"Lua.workspace.preloadFileSize": 10000,
-		"Lua.completion.autoRequire": false,
-		"Lua.diagnostics.globals": [
-			"Osi"
-		],
 		"Lua.workspace.library": [
 			"C:\\DOS2Modding\\ExtenderScripts"
 		],
+		"Lua.diagnostics.workspaceRate": 25,
+    	"Lua.diagnostics.workspaceDelay": 5000,
+		"Lua.workspace.preloadFileSize": 10000,
+		"Lua.diagnostics.globals": [
+			"Osi"
+		]
 	}
 }
 ```
@@ -87,9 +90,17 @@ The last folder, "Extender", should be a folder you create somewhere, external t
 
 Each individual folder in a workspace is treated as its own isolated lua environment. The `Lua.workspace.library` setting is what allows Lua globals, from the included folders, to show up these isolated environments. Therefore, if you want a mod or the extender's globals to show up when working on a mod, folders need to be added to `Lua.workspace.library`, as adding a folder to the workspace itself won't work for this purpose.
 
-Lua.workspace.preloadFileSize is needed if your ExtenderScripts folder includes the various definitions for Osiris functions as well (all usable in lua).
+The folder you add extender references to (see [Extender References](#extender-references) should be included in this `Lua.workspace.library` setting, if you want extender auto-completion.
 
-The search.exclude setting lets us ignore the various osi compilation files from searching, so if you look for an Osiris function, it should either show your code or story_header.div.
+##### Other Settings
+
+The `search.exclude` setting lets us ignore the various osi compilation files from searching, so if you look for an Osiris function, it should either show your code or story_header.div.
+
+The `Lua.diagnostics.workspaceRate` and `Lua.diagnostics.workspaceDelay` settings reduce the extension's CPU usage, for better overall performance, though this can be tweaked or removed as desired.
+
+`Lua.workspace.preloadFileSize` is needed if your references folder includes the various definitions for Osiris functions as well (all usable in lua).
+
+`Lua.diagnostics.globals` is an array of variables to consider as global, even without any definitions. Including "Osi" here allows you to use it without warnings, even if you choose to not include the annotations for the Osi table.
 
 ### Script Extender Setup  
 
