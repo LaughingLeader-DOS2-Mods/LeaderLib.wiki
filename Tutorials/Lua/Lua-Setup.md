@@ -100,7 +100,7 @@ The `Lua.diagnostics.workspaceRate` and `Lua.diagnostics.workspaceDelay` setting
 
 `Lua.workspace.preloadFileSize` is needed if your references folder includes the various definitions for Osiris functions as well (all usable in lua).
 
-`Lua.diagnostics.globals` is an array of variables to consider as global, even without any definitions. Including "Osi" here allows you to use it without warnings, even if you choose to not include the annotations for the Osi table.
+`Lua.diagnostics.globals` is an array of variables to consider as global, even without definition from a script. Including "Osi" here allows you to use it without being warned of an "Undefined global", even if you choose to not include the annotations for the Osi table.
 
 ### Script Extender Setup  
 
