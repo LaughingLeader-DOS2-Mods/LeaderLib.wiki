@@ -13,6 +13,7 @@
 		- [OsirisExtenderSettings.json](#osirisextendersettingsjson)
 - [Scripting Setup](#scripting-setup)
 	- [Extender References](#extender-references)
+		- [Generating ExtIdeHelpers](#generating-extidehelpers)
 	- [Bootstrap Scripts](#bootstrap-scripts)
 - [Testing a Script](#testing-a-script)
 	- [Iterating Script Changes](#iterating-script-changes)
@@ -72,8 +73,9 @@ Edit it with your preferred text editor (Notepad, Notepad++, etc. VSCode may try
 		"Lua.workspace.library": [
 			"C:\\DOS2Modding\\ExtenderScripts"
 		],
+		"Lua.diagnostics.libraryFiles": "Disable",
 		"Lua.diagnostics.workspaceRate": 25,
-    	"Lua.diagnostics.workspaceDelay": 5000,
+		"Lua.diagnostics.workspaceDelay": 5000,
 		"Lua.workspace.preloadFileSize": 10000,
 		"Lua.diagnostics.globals": [
 			"Osi"
@@ -122,11 +124,11 @@ Divinity Original Sin 2\DefEd\Data\Mods\ModName_UUID\OsiToolsConfig.json
 What we want to enable lua scripting are the following settings:
 ```json
 {
-    "RequiredExtensionVersion": 55,
-    "ModTable": "REPLACE_ME_WITH_YOUR_MOD_ID",
-    "FeatureFlags": [
-        "Lua"
-    ]
+	"RequiredExtensionVersion": 55,
+	"ModTable": "REPLACE_ME_WITH_YOUR_MOD_ID",
+	"FeatureFlags": [
+		"Lua"
+	]
 }
 ```
 **Replace the `ModTable` value with a unique name for your mod.** This will be the global table key the extender stores all of your mod's global variables (your mod's 'environment'), so it's very important to set this to a unique name.  
@@ -391,15 +393,15 @@ If you wish to use the various helpers/systems LeaderLib provides, you'll need t
 2. Locate your Dependencies node in the file, and add the following LeaderLib node to the children, like so:
 ```xml
 <node id="Dependencies">
-    <children>
-    <node id="ModuleShortDesc">
-        <attribute id="Folder" value="LeaderLib_543d653f-446c-43d8-8916-54670ce24dd9" type="30" />
-        <attribute id="MD5" value="" type="23" />
-        <attribute id="Name" value="LeaderLib - Definitive Edition" type="22" />
-        <attribute id="UUID" value="7e737d2f-31d2-4751-963f-be6ccc59cd0c" type="22" />
-        <attribute id="Version" value="387186699" type="4" />
-    </node>
-    </children>
+	<children>
+	<node id="ModuleShortDesc">
+		<attribute id="Folder" value="LeaderLib_543d653f-446c-43d8-8916-54670ce24dd9" type="30" />
+		<attribute id="MD5" value="" type="23" />
+		<attribute id="Name" value="LeaderLib - Definitive Edition" type="22" />
+		<attribute id="UUID" value="7e737d2f-31d2-4751-963f-be6ccc59cd0c" type="22" />
+		<attribute id="Version" value="387186699" type="4" />
+	</node>
+	</children>
 </node>
 ```
 3. Save the file.
@@ -460,8 +462,8 @@ You may also wish to add this folder to the global `Lua.workspace.library` setti
 Add LeaderLib's Lua folder to the library, like so:
 ```json
 "Lua.workspace.library": [
-    "G:\\Modding\\DOS2DE\\ExtenderScripts",
-    "G:\\Modding\\DOS2DE\\ExternalMods\\LeaderLib\\Mods\\LeaderLib_543d653f-446c-43d8-8916-54670ce24dd9\\Story\\RawFiles\\Lua"
+	"G:\\Modding\\DOS2DE\\ExtenderScripts",
+	"G:\\Modding\\DOS2DE\\ExternalMods\\LeaderLib\\Mods\\LeaderLib_543d653f-446c-43d8-8916-54670ce24dd9\\Story\\RawFiles\\Lua"
 ]
 ```
 
