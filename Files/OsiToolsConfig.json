@@ -1,9 +1,7 @@
 {
-    "RequiredExtensionVersion": 55,
+    "RequiredExtensionVersion": 58,
     "ModTable": "REPLACE_ME_WITH_YOUR_MOD_ID",
     "FeatureFlags": [
-        "OsirisExtensions",
-        "Lua",
-        "Preprocessor"
+        "Lua"
     ]
 }
