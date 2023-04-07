@@ -124,7 +124,7 @@ Divinity Original Sin 2\DefEd\Data\Mods\ModName_UUID\OsiToolsConfig.json
 What we want to enable lua scripting are the following settings:
 ```json
 {
-	"RequiredExtensionVersion": 55,
+	"RequiredExtensionVersion": 58,
 	"ModTable": "REPLACE_ME_WITH_YOUR_MOD_ID",
 	"FeatureFlags": [
 		"Lua"
@@ -261,9 +261,9 @@ Ext.Require("Shared.lua")
 With this script created, let's put some code inside so we can make sure our setup works:
 
 ```lua
-Ext.RegisterListener("StatsLoaded", function()
-	local info = Ext.GetModInfo(ModuleUUID)
-	Ext.Print(string.format("[%s][%s] StatsLoaded running. [%s]", info.Name, ModuleUUID, Ext.IsClient() and "CLIENT" or "SERVER"))
+Ext.Events.StatsLoaded:Subscribe(function()
+	local info = Ext.Mod.GetModInfo(ModuleUUID)
+	Ext.Utils.Print(string.format("[%s][%s] StatsLoaded running. [%s]", info.Name, ModuleUUID, Ext.IsClient() and "CLIENT" or "SERVER"))
 end)
 ```
 
@@ -283,13 +283,13 @@ Next, load a save or start a new game, and let's get accustomed to the workflow 
 Once in-game, let's modify our `Shared.lua` script and add a new listener functions:
 
 ```lua
-Ext.RegisterListener("SessionLoaded", function()
-	Ext.Print(string.format("[%s] SessionLoaded running. [%s]", Ext.GetModInfo(ModuleUUID).Name, Ext.IsClient() and "CLIENT" or "SERVER"))
+Ext.Events.SessionLoaded:Subscribe(function(e)
+	Ext.Utils.Print(string.format("[%s] SessionLoaded running. [%s]", Ext.Mod.GetModInfo(ModuleUUID).Name, Ext.IsClient() and "CLIENT" or "SERVER"))
 
 	local mods = {}
 
-	for i,v in ipairs(Ext.GetModLoadOrder()) do
-		local info = Ext.GetModInfo(v)
+	for i,v in ipairs(Ext.Mod.GetLoadOrder()) do
+		local info = Ext.Mod.GetModInfo(v)
 		if info then
 			table.insert(mods, {
 				Index = i,
@@ -299,7 +299,7 @@ Ext.RegisterListener("SessionLoaded", function()
 		end
 	end
 
-	Ext.Print("Loaded mods:")
+	Ext.Utils.Print("Loaded mods:")
 	Ext.Dump(mods)
 end)
 ```
@@ -327,11 +327,11 @@ Resetting lua scripts allows you to avoid having to toggle a gift bag or load a 
 If using LeaderLib as a dependency, you can register a function that will get called after lua is reset with the `!luareset` command. This is useful to run any relevant code that needs to re-run after lua data is reset, such as reinitializing UIs.
 
 ```lua
-Mods.LeaderLib.RegisterListener("BeforeLuaReset", function()
+Mods.LeaderLib.Events.BeforeLuaReset:Subscribe(function (e)
 	-- Before lua is reset. Destroy your UI here for instance.
 end)
 
-Mods.LeaderLib.RegisterListener("LuaReset", function()
+Mods.LeaderLib.Events.LuaReset:Subscribe(function (e)
 	-- Lua was reset. Re-initialize your UI here.
 end)
 ```
@@ -352,21 +352,21 @@ This will add the enemy version of Fireball to whichever character we're current
 
 Next let's tweak Fireball:
 ```lua
-local id = "Projectile_EnemyFireball"; local stat = Ext.GetStat(id); stat.DamageType = "Water"; stat.Cooldown = 0; stat.Template = "f9ac4646-243c-4793-b34f-77ab8c79d31c"; Ext.SyncStat(id, false)
+local id = "Projectile_EnemyFireball"; local stat = Ext.Stats.Get(id); stat.DamageType = "Water"; stat.Cooldown = 0; stat.Template = "f9ac4646-243c-4793-b34f-77ab8c79d31c"; Ext.Stats.Sync(id, false)
 ```
 This will make Fireball do Water damage, and use a different projectile, while having no cooldown.
 
 Let's break down the code:
 ```lua
 local id = "Projectile_EnemyFireball";
-local stat = Ext.GetStat(id);
+local stat = Ext.Stats.Get(id);
 ```
 Here we're assigning a local variable to the skill ID, so we don't have to type out the long name in the other parts of the code. Ext.GetStat returns a stat object for the ID specified.
 ```lua
 stat.DamageType = "Water"
 stat.Cooldown = 0
 stat.Template = "f9ac4646-243c-4793-b34f-77ab8c79d31c"
-Ext.SyncStat(id, false)
+Ext.Stats.Sync(id, false)
 ```
 Here we're modifying the skill's attributes, then finally syncing it with Ext.SyncStat. Syncing is necessary for the changes to show up on the client-side as well. The second parameter, false, tells the extender we _don't_ want it to store our changes in the save. We're just testing the skill for now.
 
@@ -379,7 +379,7 @@ Saving an object's properties to a file is an easy way to analyze data and learn
 `Ext.DumpExport` is similar to `Ext.Dump`, except it outputs the result to a string. From there we can save that string to a json file, like so:
 
 ```lua
-Ext.SaveFile("Dumps/EsvCharacter.json", Ext.DumpExport(Ext.GetCharacter(CharacterGetHostCharacter())))
+Ext.IO.SaveFile("Dumps/EsvCharacter.json", Ext.DumpExport(Ext.GetCharacter(CharacterGetHostCharacter())))
 ```
 
 
@@ -467,4 +467,4 @@ Add LeaderLib's Lua folder to the library, like so:
 ]
 ```
 
-With these two changes, you may need to restart VSCode. You then should get auto-completion with LeaderLib's globals, such as `GameHelpers`, `Common`, `RegisterSkillListener`.
+With these two changes, you may need to restart VSCode. You then should get auto-completion with LeaderLib's globals, such as `GameHelpers`, `Common`, `SkillManager`, `StatusManager`, and more.
